@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning Story Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Language Learning Story Generator</h1>
+            <p class="subtitle">Learn languages through personalized stories</p>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="generate">Generate Story</button>
+            <button class="tab-btn" data-tab="vocabulary">My Vocabulary</button>
+            <button class="tab-btn" data-tab="stats">Statistics</button>
+        </nav>
+
+        <!-- Generate Story Tab -->
+        <div id="generate-tab" class="tab-content active">
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="language-select">Select Language:</label>
+                    <select id="language-select">
+                        <option value="spanish">Spanish</option>
+                        <option value="french">French</option>
+                        <option value="german">German</option>
+                        <option value="italian">Italian</option>
+                        <option value="portuguese">Portuguese</option>
+                        <option value="russian">Russian</option>
+                        <option value="japanese">Japanese</option>
+                        <option value="chinese">Chinese (Mandarin)</option>
+                        <option value="korean">Korean</option>
+                        <option value="arabic">Arabic</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="topic-input">Story Topic:</label>
+                    <input type="text" id="topic-input" placeholder="e.g., a day at the beach, cooking pasta, visiting a museum">
+                </div>
+
+                <div class="form-group">
+                    <label for="api-key-input">API Key (optional - stored locally):</label>
+                    <input type="password" id="api-key-input" placeholder="Your Anthropic API key">
+                    <small>If provided, your API key is stored only in your browser's local storage</small>
+                </div>
+
+                <button id="generate-btn" class="primary-btn">Generate Story</button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Generating your personalized story...</p>
+            </div>
+
+            <div id="story-section" class="story-section hidden">
+                <div class="story-header">
+                    <h2 id="story-title"></h2>
+                    <div class="story-controls">
+                        <button id="reset-words-btn" class="secondary-btn">Reset Known Words</button>
+                        <button id="regenerate-btn" class="secondary-btn">New Story</button>
+                    </div>
+                </div>
+
+                <div class="word-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Words:</span>
+                        <span id="total-words">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Known:</span>
+                        <span id="known-words">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Unknown:</span>
+                        <span id="unknown-words">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Mastery:</span>
+                        <span id="mastery-percent">0%</span>
+                    </div>
+                </div>
+
+                <div id="story-content" class="story-content"></div>
+
+                <div class="instructions">
+                    <h3>How to use:</h3>
+                    <ul>
+                        <li><strong>Left click</strong> a word to mark it as <span class="known-demo">known</span></li>
+                        <li><strong>Right click</strong> a word to save it to your <span class="vocab-demo">vocabulary list</span></li>
+                        <li>All words start as <span class="unknown-demo">unknown</span> until you mark them</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vocabulary Tab -->
+        <div id="vocabulary-tab" class="tab-content">
+            <div class="vocab-header">
+                <h2>My Vocabulary</h2>
+                <div class="vocab-controls">
+                    <select id="vocab-language-filter">
+                        <option value="all">All Languages</option>
+                    </select>
+                    <button id="clear-vocab-btn" class="secondary-btn">Clear All</button>
+                </div>
+            </div>
+
+            <div id="vocab-list" class="vocab-list"></div>
+            <div id="no-vocab" class="no-content">
+                <p>No vocabulary saved yet. Right-click words in stories to add them!</p>
+            </div>
+        </div>
+
+        <!-- Statistics Tab -->
+        <div id="stats-tab" class="tab-content">
+            <div class="stats-header">
+                <h2>Learning Statistics</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-vocab-count">0</div>
+                    <div class="stat-description">Vocabulary Words</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-known-count">0</div>
+                    <div class="stat-description">Known Words</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stories-generated">0</div>
+                    <div class="stat-description">Stories Generated</div>
+                </div>
+            </div>
+
+            <div class="language-breakdown">
+                <h3>Words by Language</h3>
+                <div id="language-stats"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vocabulary Detail Modal -->
+    <div id="vocab-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Vocabulary Details</h3>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
